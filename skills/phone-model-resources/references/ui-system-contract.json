@@ -1,0 +1,26 @@
+{
+  "schema": "assetbundle-ui-contract-v1",
+  "sourceOfTruth": "generated ui-pages.json and shared transition function",
+  "pageTypes": ["brand", "platform", "task", "connect", "select-resource", "select-package", "phone-instruction", "working", "confirm", "result", "error", "help", "recovery"],
+  "requiredPageFields": ["pageId", "pageType", "platforms", "tasks", "operationDevice", "copyKeys", "entryCondition", "allowedActions", "completionEvidence", "backTarget"],
+  "contextFields": ["brand", "platform", "task", "sessionId", "packageSha256", "attemptId", "revision"],
+  "viewFields": ["pageId", "pendingAction", "inputValues"],
+  "rules": {
+    "businessPagesShowPlatformAndTask": true,
+    "operationDeviceExplicit": true,
+    "separatePlatformAndTaskSelection": true,
+    "maxPrimaryActions": 1,
+    "pollMayNavigate": false,
+    "staleResponseMayMutate": false,
+    "waitingAndErrorRequireRecovery": true,
+    "manualBackupRequired": false,
+    "sharedCopyAndComponents": true,
+    "exportResultHasFileLocation": true
+  },
+  "testDimensions": {
+    "platform": ["ios", "android"],
+    "task": ["export", "import"],
+    "state": ["empty", "working", "success", "error", "interrupted", "resumed"],
+    "navigation": ["forward", "back", "home", "refresh", "change-package", "retry"]
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AssetBundle 资源导出/导入工具</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#1c2925;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:720px;margin:64px auto;padding:0 24px}h1{font-size:38px;letter-spacing:-1px;margin:12px 0 16px}.intro{color:#718279;font-size:17px;line-height:1.7;margin-bottom:32px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}button{font:inherit;cursor:pointer;border-radius:18px;padding:30px;border:1px solid #dce5dc;background:white;color:#263b30;text-align:left}b{display:block;font-size:24px;margin-bottom:18px}span{font-size:13px;color:#718279}.back{border:0;background:transparent;padding:0;color:#52725f;margin-bottom:20px}.tasks button{aspect-ratio:1;background:#245641;color:white;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}.tasks b{font-size:21px;line-height:1.5}.tasks span{color:#d2e3d8}.current{font-weight:600;color:#245641;margin-bottom:12px}[hidden]{display:none!important}@media(max-width:560px){main{margin-top:32px}h1{font-size:30px}.cards{grid-template-columns:1fr}.tasks button{aspect-ratio:auto;min-height:180px}}
+</style><main><section id="platform"><h1>连接你的手机</h1><p class="intro">请选择要操作的手机。</p><div class="cards"><button data-platform="ios"><b>iPhone</b><span>同一 Wi-Fi · 证书与代理</span></button><button data-platform="android"><b>安卓手机</b><span>USB 数据线 · USB 调试</span></button></div></section><section id="operations" hidden><button class="back" id="switch">更换手机平台</button><p class="current" id="current"></p><h1 id="heading"></h1><p class="intro">导出或替换手机 App 中的车辆模型。</p><div class="cards tasks"><button data-action="export"><b>导出 App 中的车辆模型</b><span>保存到电脑，用于编辑或备份</span></button><button data-action="import"><b>替换 App 中的车辆模型</b><span>选择电脑中准备好的模型 ZIP</span></button></div></section></main><script>
+// Integrate after brand confirmation. The host must handle resource-task-selected.
+// This template intentionally performs no device writes or success reporting.
+let selectedPlatform=null;
+const chooser=document.getElementById('platform'),operations=document.getElementById('operations');
+for(const button of document.querySelectorAll('[data-platform]'))button.addEventListener('click',()=>{
+ selectedPlatform=button.dataset.platform;
+ const name=selectedPlatform==='ios'?'iPhone':'安卓手机';
+ document.getElementById('current').textContent='当前手机：'+name;
+ document.getElementById('heading').textContent='管理'+name+'的 App 模型资源';
+ chooser.hidden=true;operations.hidden=false;
+ document.dispatchEvent(new CustomEvent('resource-platform-selected',{detail:{platform:selectedPlatform}}));
+});
+document.getElementById('switch').addEventListener('click',()=>{
+ // The host must resolve active-task interruption before exposing this entry.
+ selectedPlatform=null;operations.hidden=true;chooser.hidden=false;
+ document.dispatchEvent(new CustomEvent('resource-platform-cleared'));
+});
+for(const button of document.querySelectorAll('[data-action]'))button.addEventListener('click',()=>{
+ if(!selectedPlatform)return;
+ document.dispatchEvent(new CustomEvent('resource-task-selected',{detail:{platform:selectedPlatform,action:button.dataset.action}}));
+});
+</script></html>
